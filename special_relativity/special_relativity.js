@@ -230,7 +230,7 @@ function drawLightClock(cx, top, height, pulse, color, label, flash, zigzag, pha
     const right = cx + drift / 2;
     context.moveTo(left, bottom - mirrorH);
     context.lineTo(right, top + mirrorH);
-    context.lineTo(left + drift * 0.15, bottom - mirrorH);
+    context.lineTo(left, bottom - mirrorH);
     context.stroke();
     context.globalAlpha = 1;
     // Photon rides the diagonal
