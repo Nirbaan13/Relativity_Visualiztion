@@ -11,7 +11,6 @@
   <script type="text/javascript" async
     src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
   </script>
-  <script src="basic.js" defer></script>
   <script src="special_relativity.js" defer></script>
 </head>
 
@@ -55,9 +54,9 @@
       </div>
 
       <div class="mode-bar" role="tablist" aria-label="Choose what to explore">
-        <button type="button" class="mode-btn is-active" data-mode="lightclock" role="tab" aria-selected="true">Light clock</button>
-        <button type="button" class="mode-btn" data-mode="length" role="tab" aria-selected="false">Length shrinks</button>
-        <button type="button" class="mode-btn" data-mode="doppler" role="tab" aria-selected="false">Light shifts color</button>
+        <button type="button" class="mode-btn is-active" data-mode="lightclock" role="tab" aria-selected="true" onclick="setMode('lightclock')">Light clock</button>
+        <button type="button" class="mode-btn" data-mode="length" role="tab" aria-selected="false" onclick="setMode('length')">Length shrinks</button>
+        <button type="button" class="mode-btn" data-mode="doppler" role="tab" aria-selected="false" onclick="setMode('doppler')">Light shifts color</button>
       </div>
 
       <p id="mode-hint" class="mode-hint">
