@@ -1,109 +1,155 @@
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-    <title>Nirbaan's Science Project | Special Relativity</title>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="keyword" content="special relativity, relativity, einstein, time dilation, length contraction, visualization, physics">
-    
-    <!-- Materialize -->
-    <link rel="stylesheet" href="https://cloudflare.com" />
-    <script src="https://cloudflare.com"></script>
-    <script src="basic.js" defer></script>
-    <script src="special_relativity.js" defer></script>
-    <script type="text/javascript" async src="https://cloudflare.com"> </script>
-    
-    <!-- CSS -->
-    <link rel="stylesheet" href="../style.css" />
+  <title>Special Relativity | Nirbaan's Science Project</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="An interactive science-fair demo of Einstein's special theory of relativity: light clocks, time dilation, length contraction, and the relativistic Doppler effect." />
+  <meta name="keywords" content="special relativity, Einstein, time dilation, length contraction, light clock, science fair" />
 
-    <style>
-        /* Forcefully wipe out the entire footer element and any reference to old menus */
-        footer, .center-align, p.center-align, nav .nav-content {
-            display: none !important;
-        }
-        /* Custom adjustment to make the title bar look crisp */
-        nav .nav-wrapper h1 {
-            font-size: 2.2rem !important;
-            margin: 0 !important;
-            padding-left: 20px;
-            line-height: 64px;
-        }
-    </style>
+  <link rel="stylesheet" href="relativity.css" />
+  <script type="text/javascript" async
+    src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+  </script>
+  <script src="basic.js" defer></script>
+  <script src="special_relativity.js" defer></script>
 </head>
 
-<script async src="https://googletagmanager.com"></script>
-<script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { window.dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-M95CKRP8HB');
-</script>
-
 <body>
-    <!-- Clean, customized Top Header Bar with no external links -->
-    <nav class="nav-extended" style="background:black; margin-top: 0mm">
-        <div class="nav-wrapper">
-            <h1 id="main-heading">Nirbaan's Science Project</h1>
-        </div>
-    </nav>
+  <header class="site-header">
+    <p class="brand">Nirbaan's Science Project</p>
+    <h1>Special Relativity</h1>
+    <p class="lede">
+      Einstein's special theory of relativity says space and time are linked.
+      If you move fast enough — close to the speed of light — clocks tick slower,
+      lengths shrink in the direction of motion, and light changes color.
+    </p>
+  </header>
 
-    <div class="text">
-        <h2>Nirbaan's Science Project: Special Relativity</h2>
-        <p>Special relativity explains the relationship between space and time. It's based on two postulates: 1) The laws of physics are same in all inertial frames of reference and 2) The speed of light in vacuum is same for all observers. On applying these postulates, one realizes that certain physical quantities when measured from different inertial frames of reference do not tally with each other. We explore three such quantities.</p>
-        <p>Consider a Geosynchronous satellite orbiting the Earth. It's near-circular orbital path has a radius of 42300 km. We measure the passage of time, length of the same object and frequency of waves tranmitted by the satellite and received by the Earth. Use the slider to vary the orbital speed of the satellite as a % of speed of light.</p>
-        
-        <br>
-        <center>
-            <canvas id="sr-canvas"></canvas>
-        </center>
-        <br>
-        
-        <center>
-            <div class="container" style="width: 100%">
-                <div class="row">
-                    <div class="col s12 l6">
-                        <p id="speed-display"></p>
-                    </div>
-                    <div class="col s12 l6">
-                        <input type="range" min="0" max="1000" value="700" id="speed-slider" oninput="updateParams('speed-slide')" onchange="updateParams('speed-slide')" class="slider" style="width: 100%">
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col s12 l6">
-                        <p class="text-white">Or type the % of speed of light here:</p>
-                    </div>
-                    <div class="col s12 l6">
-                        <input max="100" min="0" id="speed-input" value="70.0" oninput="updateParams('speed-typed')" onchange="updateParams('speed-typed')">
-                    </div>
-                </div>
-            </div>
-        </center>
-        
-        <br>
-        <hr>
-        <h3>Description</h3>
-        <b>Time Dilation</b> \[ t = \frac{t_0}{\sqrt{1 - \frac{v^2}{c^2}}} \]
-        <p>According to a stationary observer on Earth, time appears to pass slower aboard the satellite. If the time period between two events on the satellite is 't<sub>0</sub>'' aboard the satellite, then it is 't' (as calculated above) for the observer on Earth. Observe that t<sub>0</sub> &lt; t. This phenomenon is known as time dilation.</p>
-        
-        <b>Length contraction</b> \[ l = l_0 \sqrt{1 - \frac{v^2}{c^2}} \]
-        <p>If the length of an object on Earth is measured to be 'l<sub>0</sub>'' by a stationary observer on Earth, then an observer aboard the satellite measured the same object's length to be 'l' as calculated above. Observe that l<sub>0</sub> &gt; l. This phenomenon is known as length contraction.</p>
-        
-        <b>Relativistic Doppler Effect</b> \[ f = f_0 \left( \frac{c-v}{c+v} \right) \]
-        <p>If the satellite transmits waves of frequency 'f<sub>0</sub>'', then a stationary receiver on the Earth will measure the same waves to have a frequency of 'f' as calculated above. This phenomenon is known as relativistic doppler effect.</p>
-        
-        <br>
-        <hr>
-        <br>
-        <b>Note:</b>
-        <ol>
-            <li>Speaking in a strict sense, a satellite orbiting the Earth won't exactly show these effects in the same manner. The orbiting satellite analogy has been provided to get a brief idea of speed. Instead, consider a spaceship going away from Earth at the same speed.</li>
-            <li>This simulation is compatible with SI units</li>
-            <li><b>Gamma (&gamma;)</b> is defined as: \[ \gamma = \frac{1}{1 - \frac{v^2}{c^2}} \] Hence, \( t = \gamma t_0 \) and \( l = l_0 / \gamma \)</li>
-            <li>Gravitational effects on physical quantities have been ignored. They come under the purview of General Relativity.</li>
-        </ol>
-        <br>
-        <hr>
-    </div>
+  <main>
+    <section class="postulates" aria-label="The two postulates">
+      <h2>Two simple rules. Everything else follows.</h2>
+      <div class="postulate-row">
+        <article>
+          <span class="num">1</span>
+          <h3>Same laws everywhere</h3>
+          <p>The laws of physics are the same for anyone moving at a constant speed in a straight line — no experiment can tell you that you are “really moving.”</p>
+        </article>
+        <article>
+          <span class="num">2</span>
+          <h3>Light speed is fixed</h3>
+          <p>Light in empty space always travels at <em>c</em> ≈ 300,000 km/s, no matter how fast you or the source are moving. That single fact forces time and length to change.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lab" aria-label="Interactive demonstration">
+      <div class="lab-intro">
+        <h2>Watch it happen</h2>
+        <p>
+          Drag the speed slider. The left clock sits still on Earth.
+          The right clock rides a spaceship. Both light clocks bounce a pulse of light
+          between mirrors — but because light’s speed is fixed, the moving clock’s pulse
+          takes a longer zigzag path, so that clock ticks slower.
+        </p>
+      </div>
+
+      <div class="mode-bar" role="tablist" aria-label="Choose what to explore">
+        <button type="button" class="mode-btn is-active" data-mode="lightclock" role="tab" aria-selected="true">Light clock</button>
+        <button type="button" class="mode-btn" data-mode="length" role="tab" aria-selected="false">Length shrinks</button>
+        <button type="button" class="mode-btn" data-mode="doppler" role="tab" aria-selected="false">Light shifts color</button>
+      </div>
+
+      <p id="mode-hint" class="mode-hint">
+        A light clock times each “tick” by how long a light pulse takes to bounce.
+        Same light speed + longer path = slower ticks for the moving clock.
+      </p>
+
+      <canvas id="sr-canvas" aria-label="Special relativity visualization"></canvas>
+
+      <div class="controls">
+        <div class="speed-block">
+          <div class="speed-labels">
+            <label for="speed-slider">Spaceship speed</label>
+            <output id="speed-display" for="speed-slider">70.0% of <em>c</em></output>
+          </div>
+          <input type="range" min="0" max="990" value="700" id="speed-slider"
+            aria-valuemin="0" aria-valuemax="99" aria-valuenow="70"
+            oninput="updateParams('speed-slide')" />
+          <div class="speed-ends"><span>0%</span><span>near <em>c</em></span></div>
+        </div>
+
+        <div class="type-block">
+          <label for="speed-input">Or type % of <em>c</em></label>
+          <input type="number" max="99" min="0" step="0.1" id="speed-input" value="70.0"
+            oninput="updateParams('speed-typed')" />
+        </div>
+      </div>
+
+      <div class="readouts" aria-live="polite">
+        <div class="stat">
+          <span class="stat-label">Lorentz factor γ</span>
+          <span class="stat-value" id="gamma-out">1.4003</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">1 s on the ship equals</span>
+          <span class="stat-value" id="time-out">1.40 s on Earth</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Ship length looks</span>
+          <span class="stat-value" id="length-out">71% as long</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Received light frequency</span>
+          <span class="stat-value" id="doppler-out">42% of transmitted</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="learn">
+      <h2>What you just saw</h2>
+
+      <article id="explain-time">
+        <h3>Time dilation</h3>
+        <p>
+          From Earth’s point of view, light on the moving ship travels a longer diagonal path.
+          Light still moves at <em>c</em>, so each bounce takes more Earth-time. The ship’s clock
+          therefore runs slow: \( t = \gamma \, t_0 \), where
+          \( \gamma = \dfrac{1}{\sqrt{1 - v^2/c^2}} \).
+        </p>
+        <p class="formula-note">If one second passes on the ship (\(t_0\)), more than one second passes on Earth (\(t\)).</p>
+      </article>
+
+      <article id="explain-length">
+        <h3>Length contraction</h3>
+        <p>
+          Lengths measured along the direction of motion shrink for a moving object:
+          \( \ell = \ell_0 / \gamma = \ell_0 \sqrt{1 - v^2/c^2} \).
+          Height and width stay the same — only the length in the direction of travel contracts.
+        </p>
+      </article>
+
+      <article id="explain-doppler">
+        <h3>Relativistic Doppler effect</h3>
+        <p>
+          If the ship recedes while transmitting light of frequency \(f_0\), Earth receives a lower frequency
+          \( f = f_0 \sqrt{\dfrac{1 - v/c}{1 + v/c}} \) — a redshift. Approach would blueshift the light instead.
+        </p>
+      </article>
+    </section>
+
+    <section class="notes">
+      <h2>Honest footnotes</h2>
+      <ul>
+        <li>A real Earth satellite is far too slow for these effects to look dramatic; think of a spaceship racing away near light speed.</li>
+        <li>Gravity is ignored here. Gravity warping spacetime is general relativity — a different (and deeper) theory.</li>
+        <li>Nothing with mass can reach or exceed <em>c</em>. As \(v \to c\), \(\gamma\) grows without bound.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Special Relativity · Nirbaan's Science Project</p>
+  </footer>
 </body>
 </html>
